@@ -224,6 +224,7 @@ code,
   white-space: nowrap;
 }
 
+.wordmark .logo { width: 20px; height: 20px; flex: none; align-self: center; }
 .wordmark .mark {
   width: 9px;
   height: 9px;
