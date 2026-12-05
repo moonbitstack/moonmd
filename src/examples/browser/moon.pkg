@@ -6,10 +6,7 @@ import {
 }
 
 options(
-  link: {
-    "js": {
-      "exports": [ "html", "markdown", "tree", "stream", "block" ],
-      "format": "esm",
-    },
-  },
+  link: { "js": { "format": "esm" } },
 )
+
+pkgtype(kind: "foreign_library")

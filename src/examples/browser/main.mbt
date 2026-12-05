@@ -12,12 +12,14 @@ fn flavor_of(name : String) -> @md.Flavor {
 
 ///|
 /// Render Markdown as HTML, with the same two modes `Document::html` offers.
+#export_name("html")
 pub fn html(source : String, flavor : String, safe : Bool) -> String {
   @md.parse(source[:], flavor=flavor_of(flavor)).html(safe~)
 }
 
 ///|
 /// Write Markdown back out of the tree it was read into.
+#export_name("markdown")
 pub fn markdown(source : String, flavor : String) -> String {
   @md.parse(source[:], flavor=flavor_of(flavor)).markdown()
 }
@@ -223,6 +225,7 @@ fn block_json(block : @md.Block, lines? : Array[Json]) -> Json {
 /// The tree of the document, as JSON: one node per block and one per inline,
 /// each with the one line of context that matters for it. The blocks at the
 /// top of the document also carry the lines they were read from.
+#export_name("tree")
 pub fn tree(source : String, flavor : String) -> String {
   let document = @md.parse(source[:], flavor=flavor_of(flavor))
   let spans = document.lines()
@@ -246,6 +249,7 @@ pub fn tree(source : String, flavor : String) -> String {
 ///|
 /// One block of the document, rendered on its own, so the page can show what
 /// the block the reader picked turns into.
+#export_name("block")
 pub fn block(source : String, flavor : String, index : Int32) -> String {
   let chosen = flavor_of(flavor)
   let blocks = @md.parse(source[:], flavor=chosen).blocks()
@@ -273,6 +277,7 @@ fn char_offsets(text : String) -> Array[Int32] {
 ///|
 /// The blocks a stream hands out, chunk by chunk: for each chunk that closed
 /// something, the HTML of what it closed and how much text had arrived.
+#export_name("stream")
 pub fn stream(source : String, flavor : String, size : Int32) -> String {
   let chosen = flavor_of(flavor)
   let offsets = char_offsets(source)
