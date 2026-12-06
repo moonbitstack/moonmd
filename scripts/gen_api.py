@@ -338,7 +338,7 @@ THEME_SCRIPT = """<script>
 
 NAV = """<header class="masthead">
   <div class="masthead-inner">
-    <a class="wordmark" href="index.html"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M15 4h23.5L52 17.5V54a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6Z" fill="#b8432a"/><path d="M38.5 4V13.5a4 4 0 0 0 4 4H52Z" fill="#fff" opacity=".55"/><path d="M15.46 44V29H20.71L23.31 42.07H23.69L26.29 29H31.54V44H28.79V31.08H28.41L25.84 44H21.16L18.59 31.08H18.21V44Z" fill="#fff"/><path d="M40 27.5v12" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M34.6 36.4L40 42.2l5.4-5.8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>moonmd <span>markdown</span></a>
+    <a class="wordmark" href="index.html"><img class="logo" src="assets/logo.svg" alt="" width="24" height="24">moonmd <span>markdown</span></a>
     <nav class="nav" aria-label="This site">
       <a href="index.html">overview</a>
       <a href="guide.html">guide</a>
@@ -357,7 +357,7 @@ NAV = """<header class="masthead">
 FOOT = """<footer class="foot">
   <div class="foot-grid">
     <div class="foot-brand">
-      <a class="wordmark" href="index.html"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M15 4h23.5L52 17.5V54a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6Z" fill="#b8432a"/><path d="M38.5 4V13.5a4 4 0 0 0 4 4H52Z" fill="#fff" opacity=".55"/><path d="M15.46 44V29H20.71L23.31 42.07H23.69L26.29 29H31.54V44H28.79V31.08H28.41L25.84 44H21.16L18.59 31.08H18.21V44Z" fill="#fff"/><path d="M40 27.5v12" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M34.6 36.4L40 42.2l5.4-5.8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>moonmd</a>
+      <a class="wordmark" href="index.html"><img class="logo" src="assets/logo.svg" alt="" width="24" height="24">moonmd</a>
       <p>markdown for moonbit, read into a tree and written back out.</p>
     </div>
     <nav class="foot-col" aria-label="Pages">
@@ -466,7 +466,7 @@ def build() -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>api — moonmd</title>
 <meta name="description" content="Every public value, function and type of moonmd: generated from the package interface and the comments in the sources.">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
