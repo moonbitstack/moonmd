@@ -17,8 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SUITES = {
-    "commonmark": ROOT / "src" / "tests" / "spec" / "commonmark_suite.mbt",
-    "gfm": ROOT / "src" / "tests" / "spec" / "gfm_suite.mbt",
+    "commonmark": ROOT / "src" / "tests" / "spec" / "commonmark.mbt",
+    "gfm": ROOT / "src" / "tests" / "spec" / "gfm.mbt",
 }
 CASE = re.compile(
     r'Case::\{\s*example:\s*(\d+),\s*section:\s*"((?:[^"\\]|\\.)*)",\s*'

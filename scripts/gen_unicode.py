@@ -21,7 +21,7 @@ import sys
 import unicodedata
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "src" / "unicode_table.mbt"
+OUT = Path(__file__).resolve().parent.parent / "src" / "unicode.mbt"
 
 WHITESPACE = [
     0x0009,

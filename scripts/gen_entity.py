@@ -19,7 +19,7 @@ import sys
 import unicodedata
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "src" / "entity_table.mbt"
+OUT = Path(__file__).resolve().parent.parent / "src" / "entities.mbt"
 
 
 def moonbit_string(text: str) -> str:

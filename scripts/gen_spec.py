@@ -156,14 +156,14 @@ def main() -> int:
     commonmark = commonmark_cases()
     extensions = extensions_cases()
     emit(
-        OUT_DIR / "commonmark_suite.mbt",
+        OUT_DIR / "commonmark.mbt",
         "CommonMark 0.31.2 spec.json",
         "The CommonMark 0.31.2 specification examples, in specification order.",
         commonmark,
         "commonmark_cases",
     )
     emit(
-        OUT_DIR / "gfm_suite.mbt",
+        OUT_DIR / "gfm.mbt",
         "cmark-gfm test/extensions.txt",
         "The example blocks of the GitHub Flavored Markdown extension corpus.",
         extensions,

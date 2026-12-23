@@ -1,0 +1,3 @@
+predicate valid_heading(level : Int) {
+  level >= 1 && level <= 6
+}

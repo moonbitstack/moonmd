@@ -1,6 +1,6 @@
 name = "moonbitstack/moonmd"
 
-version = "0.2.2"
+version = "0.3.0"
 
 readme = "README.md"
 
@@ -37,7 +37,9 @@ keywords = [
   "task-list",
   "readme",
   "documentation",
-  "moonbit",
+  "pulldown-cmark",
+  "comrak",
+  "markdown-it",
 ]
 
 description = "Markdown for MoonBit: CommonMark and GFM to a syntax tree, HTML or Markdown, whole or as it streams in."

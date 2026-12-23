@@ -34,9 +34,9 @@ def flavor_fields(path: Path) -> int:
 
 
 def figures() -> list[tuple[str, str]]:
-    spec = count_cases(ROOT / "src" / "tests" / "spec" / "commonmark_suite.mbt")
-    extensions = count_cases(ROOT / "src" / "tests" / "spec" / "gfm_suite.mbt")
-    ignored = count_ignored(ROOT / "src" / "tests" / "spec" / "gfm_suite.mbt")
+    spec = count_cases(ROOT / "src" / "tests" / "spec" / "commonmark.mbt")
+    extensions = count_cases(ROOT / "src" / "tests" / "spec" / "gfm.mbt")
+    ignored = count_ignored(ROOT / "src" / "tests" / "spec" / "gfm.mbt")
     boxes = flavor_fields(ROOT / "src" / "flavor.mbt")
     return [
         (f"{spec}", "specification examples"),
