@@ -7,17 +7,17 @@
 /// again on every call, but only the part that has not been handed out yet, so
 /// the work per chunk is proportional to the unfinished tail rather than to the
 /// whole document.
-pub struct Stream {
-  priv mut pending : String
-  priv flavor : Flavor
-  priv refs : Map[String, Reference]
+struct Stream {
+  mut pending : String
+  flavor : Flavor
+  refs : Map[String, Reference]
   /// Whether a block that may hold a reference link waits for the definitions
   /// at the end of the document before it is handed out.
-  priv defer_links : Bool
-  priv mut finished : Bool
+  defer_links : Bool
+  mut finished : Bool
   /// Whether the last chunk ended in a carriage return, which the following
   /// line ending has to pair with.
-  priv mut pending_cr : Bool
+  mut pending_cr : Bool
 }
 
 ///|

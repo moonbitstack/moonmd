@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonmd"
 
 // Values
@@ -9,6 +9,8 @@ pub let flavor : Flavor
 pub let gfm : Flavor
 
 pub fn parse(StringView, flavor? : Flavor) -> Document
+
+pub fn split_frontmatter(StringView) -> (String?, StringView)
 
 pub fn walk(Document, (Node) -> Unit) -> Unit
 
@@ -45,15 +47,14 @@ pub(all) struct Code {
   fenced : Bool
 }
 
-pub struct Document {
-  // private fields
-}
+type Document
 pub fn Document::blocks(Self) -> Array[Block]
 pub fn Document::flavor(Self) -> Flavor
 pub fn Document::html(Self, safe? : Bool, xhtml? : Bool) -> String
 pub fn Document::lines(Self) -> Array[LineSpan]
 pub fn Document::markdown(Self) -> String
 pub fn Document::of_blocks(Array[Block], flavor? : Flavor) -> Self
+pub fn Document::sections(Self) -> Array[Section]
 
 pub(all) struct Flavor {
   tables : Bool
@@ -129,9 +130,15 @@ pub(all) enum Node {
   Inline(Inline)
 }
 
-pub struct Stream {
-  // private fields
+pub(all) struct Section {
+  level : Int32
+  title : String
+  blocks : Array[Block]
+  first_line : Int32
+  last_line : Int32
 }
+
+type Stream
 pub fn Stream::feed(Self, StringView) -> Array[Block]
 pub fn Stream::finish(Self) -> Array[Block]
 pub fn Stream::new(flavor? : Flavor, defer_links? : Bool) -> Self

@@ -1,10 +1,10 @@
 ///|
 /// A parsed document: the blocks in order, and the flavor it was read with,
 /// which the HTML renderer needs for the tag filter.
-pub struct Document {
-  priv blocks : Array[Block]
-  priv flavor : Flavor
-  priv lines : Array[LineSpan]
+struct Document {
+  blocks : Array[Block]
+  flavor : Flavor
+  lines : Array[LineSpan]
 }
 
 ///|

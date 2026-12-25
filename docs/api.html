@@ -54,8 +54,8 @@
       <h4>groups</h4>
       <ul>
         <li><a href="#api-values"><span class="n">01</span>values<span class="n count">3</span></a></li>
-        <li><a href="#api-functions"><span class="n">02</span>functions<span class="n count">2</span></a></li>
-        <li><a href="#api-types"><span class="n">03</span>types<span class="n count">19</span></a></li>
+        <li><a href="#api-functions"><span class="n">02</span>functions<span class="n count">13</span></a></li>
+        <li><a href="#api-types"><span class="n">03</span>types<span class="n count">18</span></a></li>
         <li><a href="#api-aliases"><span class="n">04</span>aliases<span class="n count">0</span></a></li>
       </ul>
       <h4>names</h4>
@@ -65,7 +65,13 @@
         <li><a href="#api-type-Break">Break</a></li>
         <li><a href="#api-type-Code">Code</a></li>
         <li><a href="#api-value-commonmark">commonmark</a></li>
-        <li><a href="#api-type-Document">Document</a></li>
+        <li><a href="#api-fn-Document-blocks">Document::blocks</a></li>
+        <li><a href="#api-fn-Document-flavor">Document::flavor</a></li>
+        <li><a href="#api-fn-Document-html">Document::html</a></li>
+        <li><a href="#api-fn-Document-lines">Document::lines</a></li>
+        <li><a href="#api-fn-Document-markdown">Document::markdown</a></li>
+        <li><a href="#api-fn-Document-of_blocks">Document::of_blocks</a></li>
+        <li><a href="#api-fn-Document-sections">Document::sections</a></li>
         <li><a href="#api-value-flavor">flavor</a></li>
         <li><a href="#api-type-Flavor">Flavor</a></li>
         <li><a href="#api-type-Footnote">Footnote</a></li>
@@ -80,7 +86,11 @@
         <li><a href="#api-type-ListKind">ListKind</a></li>
         <li><a href="#api-type-Node">Node</a></li>
         <li><a href="#api-fn-parse">parse</a></li>
-        <li><a href="#api-type-Stream">Stream</a></li>
+        <li><a href="#api-type-Section">Section</a></li>
+        <li><a href="#api-fn-split_frontmatter">split_frontmatter</a></li>
+        <li><a href="#api-fn-Stream-feed">Stream::feed</a></li>
+        <li><a href="#api-fn-Stream-finish">Stream::finish</a></li>
+        <li><a href="#api-fn-Stream-new">Stream::new</a></li>
         <li><a href="#api-type-Table">Table</a></li>
         <li><a href="#api-type-Task">Task</a></li>
         <li><a href="#api-fn-walk">walk</a></li>
@@ -90,7 +100,7 @@
       <p class="kicker">the reference</p>
       <h1 class="guide-title">Every public name.</h1>
       <p class="lede">Generated from the package interface and the comments in the sources, so the page cannot drift from the library: the docs workflow regenerates it and fails when the result differs from what is committed.</p>
-      <p class="note api-count">3 values · 2 functions · 9 methods · 19 types · one package, and the examples are not part of it.</p>
+      <p class="note api-count">3 values · 13 functions · 0 methods · 18 types · one package, and the examples are not part of it.</p>
 <section id="api-values">
   <p class="kicker"><span>§01</span></p>
   <h2>values</h2>
@@ -110,6 +120,41 @@
 <section id="api-functions">
   <p class="kicker"><span>§02</span></p>
   <h2>functions</h2>
+<div class="entry" id="api-fn-Document-blocks" data-name="document::blocks">
+  <span class="sig"><span class="kw">pub fn</span> <span class="name">Document::blocks</span><span class="arg">(Self) -&gt; Array[Block]</span></span>
+<p class="doc-p">The top level blocks of the document, in order.</p>
+</div>
+<div class="entry" id="api-fn-Document-flavor" data-name="document::flavor">
+  <span class="sig"><span class="kw">pub fn</span> <span class="name">Document::flavor</span><span class="arg">(Self) -&gt; Flavor</span></span>
+<p class="doc-p">The flavor this document was parsed with.</p>
+</div>
+<div class="entry" id="api-fn-Document-html" data-name="document::html">
+  <span class="sig"><span class="kw">pub fn</span> <span class="name">Document::html</span><span class="arg">(Self, safe? : Bool, xhtml? : Bool) -&gt; String</span></span>
+<p class="doc-p">Render the document as HTML. With <code>safe</code> set, which is the default, raw HTML is escaped and links to dangerous destinations lose their anchor; pass <code>safe=false</code> to write a document that may embed HTML of its own.</p>
+<p class="doc-p"><code>xhtml</code> closes the elements that carry nothing (<code>&lt;br /&gt;</code>, <code>&lt;hr /&gt;</code>, <code>&lt;img /&gt;</code>) the way the reference implementation does; pass <code>xhtml=false</code> for the form a document written to HTML5 uses.</p>
+</div>
+<div class="entry" id="api-fn-Document-lines" data-name="document::lines">
+  <span class="sig"><span class="kw">pub fn</span> <span class="name">Document::lines</span><span class="arg">(Self) -&gt; Array[LineSpan]</span></span>
+<p class="doc-p">The lines of the source each top level block was read from, counted from one, one entry per block of <code>blocks()</code> and in the same order. Blank lines between blocks belong to neither. A document assembled with <code>of_blocks</code> was not read from text, so its list is empty.</p>
+<pre class="doc-code"><code>test {
+  let document = @moonmd.parse("# One\n\ntwo\n")
+  let spans = document.lines()
+  assert_eq((spans[0].first, spans[0].last), (1, 1))
+  assert_eq((spans[1].first, spans[1].last), (3, 3))
+}</code></pre>
+</div>
+<div class="entry" id="api-fn-Document-markdown" data-name="document::markdown">
+  <span class="sig"><span class="kw">pub fn</span> <span class="name">Document::markdown</span><span class="arg">(Self) -&gt; String</span></span>
+<p class="doc-p">Render the document as Markdown.</p>
+</div>
+<div class="entry" id="api-fn-Document-of_blocks" data-name="document::of_blocks">
+  <span class="sig"><span class="kw">pub fn</span> <span class="name">Document::of_blocks</span><span class="arg">(Array[Block], flavor? : Flavor) -&gt; Self</span></span>
+<p class="doc-p">Assemble a document out of blocks, which is what a caller collecting the output of a <code>Stream</code> needs in order to render it. Footnote references are resolved against the definitions in the blocks, so a definition read after the reference that uses it still applies.</p>
+</div>
+<div class="entry" id="api-fn-Document-sections" data-name="document::sections">
+  <span class="sig"><span class="kw">pub fn</span> <span class="name">Document::sections</span><span class="arg">(Self) -&gt; Array[Section]</span></span>
+<p class="doc-p">Split <code>self</code> into heading-delimited sections for chunkers (<code>moonrag</code>) and skill/document indexers (<code>moonskill</code>).</p>
+</div>
 <div class="entry" id="api-fn-parse" data-name="parse">
   <span class="sig"><span class="kw">pub fn</span> <span class="name">parse</span><span class="arg">(StringView, flavor? : Flavor) -&gt; Document</span></span>
 <p class="doc-p">Parse a Markdown document.</p>
@@ -117,6 +162,23 @@
   let document = @moonmd.parse("# Title")
   assert_eq(document.html(safe=false), "&lt;h1&gt;Title&lt;/h1&gt;\n")
 }</code></pre>
+</div>
+<div class="entry" id="api-fn-split_frontmatter" data-name="split_frontmatter">
+  <span class="sig"><span class="kw">pub fn</span> <span class="name">split_frontmatter</span><span class="arg">(StringView) -&gt; (String?, StringView)</span></span>
+<p class="doc-p">Split leading YAML (<code>---</code>) or TOML (<code>+++</code>) frontmatter from a Markdown document, returning <code>(Some(frontmatter), body)</code> when a properly delimited opening and closing fence appear at the start of <code>src</code>, or <code>(None, src)</code> otherwise.</p>
+</div>
+<div class="entry" id="api-fn-Stream-feed" data-name="stream::feed">
+  <span class="sig"><span class="kw">pub fn</span> <span class="name">Stream::feed</span><span class="arg">(Self, StringView) -&gt; Array[Block]</span></span>
+<p class="doc-p">Take the next piece of the document and return the blocks it completed.</p>
+</div>
+<div class="entry" id="api-fn-Stream-finish" data-name="stream::finish">
+  <span class="sig"><span class="kw">pub fn</span> <span class="name">Stream::finish</span><span class="arg">(Self) -&gt; Array[Block]</span></span>
+<p class="doc-p">Close the stream and return whatever was still open.</p>
+</div>
+<div class="entry" id="api-fn-Stream-new" data-name="stream::new">
+  <span class="sig"><span class="kw">pub fn</span> <span class="name">Stream::new</span><span class="arg">(flavor? : Flavor, defer_links? : Bool) -&gt; Self</span></span>
+<p class="doc-p">Start a stream.</p>
+<p class="doc-p"><code>defer_links</code> keeps a block that mentions <code>[</code> back until the whole document has arrived, because a link reference definition written later still applies to it. With it off such a block is handed out as soon as it closes, at the cost of a forward reference not resolving; the blocks are then the same as a whole parse for any document that defines its labels before using them.</p>
 </div>
 <div class="entry" id="api-fn-walk" data-name="walk">
   <span class="sig"><span class="kw">pub fn</span> <span class="name">walk</span><span class="arg">(Document, (Node) -&gt; Unit) -&gt; Unit</span></span>
@@ -216,43 +278,6 @@
     </div>
     <div class="member">
       <span class="sig"><span class="arg">fenced : Bool</span></span>
-    </div>
-  </div>
-</div>
-<div class="entry" id="api-type-Document" data-name="document blocks flavor html lines markdown of_blocks">
-  <span class="sig"><span class="kw">pub struct</span> <span class="name">Document</span><span class="arg"></span></span>
-<p class="doc-p">A parsed document: the blocks in order, and the flavor it was read with, which the HTML renderer needs for the tag filter.</p>
-  <div class="members">
-    <div class="member">
-      <span class="sig"><span class="kw">pub fn</span> <span class="name">Document::blocks</span><span class="arg">(Self) -&gt; Array[Block]</span></span>
-<p class="doc-p">The top level blocks of the document, in order.</p>
-    </div>
-    <div class="member">
-      <span class="sig"><span class="kw">pub fn</span> <span class="name">Document::flavor</span><span class="arg">(Self) -&gt; Flavor</span></span>
-<p class="doc-p">The flavor this document was parsed with.</p>
-    </div>
-    <div class="member">
-      <span class="sig"><span class="kw">pub fn</span> <span class="name">Document::html</span><span class="arg">(Self, safe? : Bool, xhtml? : Bool) -&gt; String</span></span>
-<p class="doc-p">Render the document as HTML. With <code>safe</code> set, which is the default, raw HTML is escaped and links to dangerous destinations lose their anchor; pass <code>safe=false</code> to write a document that may embed HTML of its own.</p>
-<p class="doc-p"><code>xhtml</code> closes the elements that carry nothing (<code>&lt;br /&gt;</code>, <code>&lt;hr /&gt;</code>, <code>&lt;img /&gt;</code>) the way the reference implementation does; pass <code>xhtml=false</code> for the form a document written to HTML5 uses.</p>
-    </div>
-    <div class="member">
-      <span class="sig"><span class="kw">pub fn</span> <span class="name">Document::lines</span><span class="arg">(Self) -&gt; Array[LineSpan]</span></span>
-<p class="doc-p">The lines of the source each top level block was read from, counted from one, one entry per block of <code>blocks()</code> and in the same order. Blank lines between blocks belong to neither. A document assembled with <code>of_blocks</code> was not read from text, so its list is empty.</p>
-<pre class="doc-code"><code>test {
-  let document = @moonmd.parse("# One\n\ntwo\n")
-  let spans = document.lines()
-  assert_eq((spans[0].first, spans[0].last), (1, 1))
-  assert_eq((spans[1].first, spans[1].last), (3, 3))
-}</code></pre>
-    </div>
-    <div class="member">
-      <span class="sig"><span class="kw">pub fn</span> <span class="name">Document::markdown</span><span class="arg">(Self) -&gt; String</span></span>
-<p class="doc-p">Render the document as Markdown.</p>
-    </div>
-    <div class="member">
-      <span class="sig"><span class="kw">pub fn</span> <span class="name">Document::of_blocks</span><span class="arg">(Array[Block], flavor? : Flavor) -&gt; Self</span></span>
-<p class="doc-p">Assemble a document out of blocks, which is what a caller collecting the output of a <code>Stream</code> needs in order to render it. Footnote references are resolved against the definitions in the blocks, so a definition read after the reference that uses it still applies.</p>
     </div>
   </div>
 </div>
@@ -474,22 +499,25 @@
     </div>
   </div>
 </div>
-<div class="entry" id="api-type-Stream" data-name="stream feed finish new">
-  <span class="sig"><span class="kw">pub struct</span> <span class="name">Stream</span><span class="arg"></span></span>
-<p class="doc-p">A parser that reads a document in pieces. Text that has arrived is parsed again on every call, but only the part that has not been handed out yet, so the work per chunk is proportional to the unfinished tail rather than to the whole document.</p>
+<div class="entry" id="api-type-Section" data-name="section level title blocks first_line last_line">
+  <span class="sig"><span class="kw">pub(all) struct</span> <span class="name">Section</span><span class="arg"></span></span>
+<p class="doc-p">A heading-delimited section extracted from a parsed <code>Document</code>.</p>
+<p class="doc-p">Leading blocks before the first heading appear in a preamble section with <code>level = 0</code> and <code>title = ""</code>. Each subsequent heading starts a new section capturing all following blocks until the next heading.</p>
   <div class="members">
     <div class="member">
-      <span class="sig"><span class="kw">pub fn</span> <span class="name">Stream::feed</span><span class="arg">(Self, StringView) -&gt; Array[Block]</span></span>
-<p class="doc-p">Take the next piece of the document and return the blocks it completed.</p>
+      <span class="sig"><span class="arg">level : Int32</span></span>
     </div>
     <div class="member">
-      <span class="sig"><span class="kw">pub fn</span> <span class="name">Stream::finish</span><span class="arg">(Self) -&gt; Array[Block]</span></span>
-<p class="doc-p">Close the stream and return whatever was still open.</p>
+      <span class="sig"><span class="arg">title : String</span></span>
     </div>
     <div class="member">
-      <span class="sig"><span class="kw">pub fn</span> <span class="name">Stream::new</span><span class="arg">(flavor? : Flavor, defer_links? : Bool) -&gt; Self</span></span>
-<p class="doc-p">Start a stream.</p>
-<p class="doc-p"><code>defer_links</code> keeps a block that mentions <code>[</code> back until the whole document has arrived, because a link reference definition written later still applies to it. With it off such a block is handed out as soon as it closes, at the cost of a forward reference not resolving; the blocks are then the same as a whole parse for any document that defines its labels before using them.</p>
+      <span class="sig"><span class="arg">blocks : Array[Block]</span></span>
+    </div>
+    <div class="member">
+      <span class="sig"><span class="arg">first_line : Int32</span></span>
+    </div>
+    <div class="member">
+      <span class="sig"><span class="arg">last_line : Int32</span></span>
     </div>
   </div>
 </div>
