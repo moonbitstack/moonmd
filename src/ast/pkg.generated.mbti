@@ -1,0 +1,217 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonmd/ast"
+
+import {
+  "moonbitstack/moonknob",
+}
+
+// Values
+pub let commonmark : Flavor
+
+pub let default_limits : Limits
+
+pub let flavor : Flavor
+
+pub let gfm : Flavor
+
+pub fn span_of_range(Array[Int32], Int32, Int32) -> Span
+
+pub fn walk_block(Block, (Node) -> Unit) -> Unit
+
+pub fn walk_blocks(Array[Block], (Node) -> Unit) -> Unit
+
+pub fn walk_inlines(Array[Inline], (Node) -> Unit) -> Unit
+
+// Errors
+#derive(Eq)
+pub(all) suberror Refused {
+  TooDeep(depth~ : Int32, limit~ : Int32)
+  TooLarge(size~ : Int32, limit~ : Int32)
+}
+
+// Types and methods
+pub(all) struct Alert {
+  kind : AlertKind
+  title : String
+  blocks : Array[Block]
+}
+
+pub(all) enum AlertKind {
+  Note
+  Tip
+  Important
+  Warning
+  Caution
+}
+pub fn AlertKind::default_title(Self) -> String
+pub fn AlertKind::name(Self) -> String
+
+pub(all) enum Align {
+  Default
+  Left
+  Center
+  Right
+}
+
+pub(all) enum Block {
+  Heading(Heading)
+  Paragraph(Array[Inline])
+  Code(Code)
+  Quote(Array[Block])
+  List(ListBlock)
+  Table(Table)
+  Html(String)
+  Break
+  Footnote(Footnote)
+  Alert(Alert)
+  Math(String)
+  Directive(Directive)
+  Custom(CustomBlock)
+}
+
+pub(all) enum Break {
+  Soft
+  Hard
+}
+
+pub(all) struct Code {
+  info : String
+  text : String
+  fenced : Bool
+}
+
+pub(all) struct CustomBlock {
+  kind : String
+  payload : String
+  blocks : Array[Block]
+}
+
+pub(all) struct CustomInline {
+  kind : String
+  payload : String
+  content : Array[Inline]
+}
+
+pub(all) struct Directive {
+  name : String
+  attrs : String
+  body : String
+  blocks : Array[Block]
+}
+
+#derive(Eq)
+pub(all) struct Flavor {
+  tables : Bool
+  strikethrough : Bool
+  autolinks : Bool
+  task_lists : Bool
+  tag_filter : Bool
+  footnotes : Bool
+  smart : Bool
+  breaks : Bool
+  alerts : Bool
+  math : Bool
+  directives : Bool
+  limits : Limits
+}
+#callsite(autofill(loc))
+pub fn Flavor::resolve(preset? : Self, config? : Self, tables? : Bool, strikethrough? : Bool, autolinks? : Bool, task_lists? : Bool, tag_filter? : Bool, footnotes? : Bool, smart? : Bool, breaks? : Bool, alerts? : Bool, math? : Bool, directives? : Bool, max_depth? : Int32, max_bytes? : Int32, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
+
+pub(all) struct Footnote {
+  label : String
+  blocks : Array[Block]
+  number : Int32
+  backrefs : Int32
+}
+
+pub(all) struct FootnoteRef {
+  label : String
+  number : Int32
+  ref_ix : Int32
+}
+
+pub(all) struct Heading {
+  level : Int32
+  content : Array[Inline]
+}
+
+pub(all) enum Inline {
+  Text(String)
+  Code(String)
+  Emphasis(Array[Inline])
+  Strong(Array[Inline])
+  Link(Link)
+  Image(Link)
+  Html(String)
+  Strike(Array[Inline])
+  Break(Break)
+  FootnoteRef(FootnoteRef)
+  Math(String)
+  Custom(CustomInline)
+}
+
+pub(all) struct Item {
+  blocks : Array[Block]
+  task : Task
+}
+
+#derive(Eq)
+pub(all) struct Limits {
+  max_depth : Int32
+  max_bytes : Int32
+}
+
+pub(all) struct LineSpan {
+  first : Int32
+  last : Int32
+}
+
+pub(all) struct Link {
+  dest : String
+  title : String
+  content : Array[Inline]
+}
+
+pub(all) struct ListBlock {
+  kind : ListKind
+  tight : Bool
+  items : Array[Item]
+}
+
+pub(all) enum ListKind {
+  Bullet(Char)
+  Ordered(Int32, Char)
+}
+
+pub(all) enum Node {
+  Block(Block)
+  Inline(Inline)
+}
+
+pub(all) struct Span {
+  start_byte : Int32
+  end_byte : Int32
+  start_line : Int32
+  start_col : Int32
+  end_line : Int32
+  end_col : Int32
+}
+pub fn Span::contains(Self, Self) -> Bool
+pub fn Span::empty() -> Self
+pub fn Span::len(Self) -> Int32
+
+pub(all) struct Table {
+  align : Array[Align]
+  head : Array[Array[Inline]]
+  body : Array[Array[Array[Inline]]]
+}
+
+pub(all) enum Task {
+  Plain
+  Unchecked
+  Checked
+}
+
+// Type aliases
+
+// Traits

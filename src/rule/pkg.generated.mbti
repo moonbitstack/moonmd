@@ -1,0 +1,39 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonmd/rule"
+
+import {
+  "moonbitstack/moonmd/ast",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct RuleSet {
+  block_rules : Array[&BlockRule]
+  inline_rules : Array[&InlineRule]
+}
+pub fn RuleSet::add_block(Self, &BlockRule) -> Self
+pub fn RuleSet::add_inline(Self, &InlineRule) -> Self
+pub fn RuleSet::is_empty(Self) -> Bool
+pub fn RuleSet::new() -> Self
+pub fn RuleSet::try_block(Self, ArrayView[String], Int32, @ast.Flavor) -> (@ast.Block, Int32)?
+pub fn RuleSet::try_inline(Self, StringView, Int32, @ast.Flavor) -> (@ast.Inline, Int32)?
+
+// Type aliases
+
+// Traits
+pub(open) trait BlockRule {
+  fn name(Self) -> String
+  fn parse_block(Self, ArrayView[String], Int32, @ast.Flavor) -> (@ast.Block, Int32)?
+}
+
+pub(open) trait InlineRule {
+  fn name(Self) -> String
+  fn parse_inline(Self, StringView, Int32, @ast.Flavor) -> (@ast.Inline, Int32)?
+}
+
+pub(open) trait Renderer {
+  fn render_blocks(Self, Array[@ast.Block], @ast.Flavor) -> String
+}

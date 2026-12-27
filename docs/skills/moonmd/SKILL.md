@@ -41,7 +41,7 @@ fn headings(markdown : String) -> Array[String] {
   let found : Array[String] = []
   @moonmd.walk(@moonmd.parse(markdown[:]), fn(node) {
     match node {
-      @moonmd.Block(@moonmd.Heading(heading)) => {
+      Block(Heading(heading)) => {
         let text = StringBuilder()
         collect_text(heading.content, text)
         found.push(text.to_string())
@@ -55,11 +55,11 @@ fn headings(markdown : String) -> Array[String] {
 fn collect_text(inlines : Array[@moonmd.Inline], out : StringBuilder) -> Unit {
   for inline in inlines {
     match inline {
-      @moonmd.Text(text) => out.write_string(text)
-      @moonmd.Code(code) => out.write_string(code)
-      @moonmd.Emphasis(children) | @moonmd.Strong(children) | @moonmd.Strike(children) =>
+      Text(text) => out.write_string(text)
+      Code(code) => out.write_string(code)
+      Emphasis(children) | Strong(children) | Strike(children) =>
         collect_text(children, out)
-      @moonmd.Link(link) | @moonmd.Image(link) => collect_text(link.content, out)
+      Link(link) | Image(link) => collect_text(link.content, out)
       _ => ()
     }
   }
@@ -95,7 +95,7 @@ fn footnote_labels(markdown : String) -> Array[String] {
   let labels : Array[String] = []
   @moonmd.walk(@moonmd.parse(markdown[:]), fn(node) {
     match node {
-      @moonmd.Block(@moonmd.Footnote(footnote)) => labels.push(footnote.label)
+      Block(Footnote(footnote)) => labels.push(footnote.label)
       _ => ()
     }
   })
@@ -115,7 +115,7 @@ fn heading_lines(markdown : String) -> Array[Int32] {
   let spans = document.lines()
   let found : Array[Int32] = []
   for i, block in document.blocks() {
-    if block is @moonmd.Heading(_) && i < spans.length() {
+    if block is Heading(_) && i < spans.length() {
       found.push(spans[i].first)
     }
   }

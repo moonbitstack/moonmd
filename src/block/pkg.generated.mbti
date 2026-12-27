@@ -1,0 +1,118 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonmd/block"
+
+import {
+  "moonbitstack/moonmd/ast",
+  "moonbitstack/moonmd/inline",
+  "moonbitstack/moonmd/rule",
+}
+
+// Values
+pub fn build_blocks(Tree, Map[String, @inline.Reference], @ast.Flavor, Int32, Int32, rules? : @rule.RuleSet) -> Array[@ast.Block]
+
+pub fn parse_lines(Array[String], @ast.Flavor, Map[String, @inline.Reference], rules? : @rule.RuleSet) -> (Array[@ast.Block], Array[@ast.LineSpan])
+
+pub fn realign_lines(Array[@ast.Block], Array[@ast.Block], Array[@ast.LineSpan]) -> Array[@ast.LineSpan]
+
+pub fn settle_footnotes(Array[@ast.Block], @ast.Flavor) -> Array[@ast.Block]
+
+pub fn top_level_lines(Tree) -> Array[@ast.LineSpan]
+
+// Errors
+
+// Types and methods
+pub struct BlockParser {
+  tree : Tree
+  root : Int32
+  mut current : Int32
+  refs : Map[String, @inline.Reference]
+  flavor : @ast.Flavor
+  rules : @rule.RuleSet?
+  mut line : String
+  mut line_end : Int32
+  mut offset : Int32
+  mut column : Int32
+  mut first_nonspace : Int32
+  mut first_nonspace_column : Int32
+  mut indent : Int32
+  mut blank : Bool
+  mut partial_tab : Bool
+  mut line_number : Int32
+}
+pub fn BlockParser::close_all(Self) -> Unit
+pub fn BlockParser::new(@ast.Flavor, rules? : @rule.RuleSet, Map[String, @inline.Reference]) -> Self
+pub fn BlockParser::process_line(Self, String) -> Unit
+
+#derive(Eq)
+pub(all) enum Kind {
+  Document
+  Quote
+  List
+  Item
+  Paragraph
+  Heading
+  Code
+  Html
+  ThematicBreak
+  Table
+  TableRow
+  TableCell
+  FootnoteDefinition
+  MathBlock
+  DirectiveBlock
+}
+
+pub(all) enum ListShape {
+  NoList
+  Bullet(Char)
+  Ordered(Int32, Char)
+}
+
+pub(all) struct Tree {
+  nodes : Array[TreeNode]
+}
+pub fn Tree::append_child(Self, Int32, Int32) -> Unit
+pub fn Tree::can_contain(Self, Int32, Kind) -> Bool
+pub fn Tree::depth(Self, Int32) -> Int32
+pub fn Tree::ends_with_blank_line(Self, Int32) -> Bool
+pub fn Tree::insert_before(Self, Int32, Int32) -> Unit
+pub fn Tree::last_child_is_open(Self, Int32) -> Bool
+pub fn Tree::make(Self, Kind, Int32) -> Int32
+pub fn Tree::new() -> Self
+pub fn Tree::unlink(Self, Int32) -> Unit
+
+pub(all) struct TreeNode {
+  mut kind : Kind
+  mut parent : Int32
+  mut first_child : Int32
+  mut last_child : Int32
+  mut next : Int32
+  mut prev : Int32
+  mut open : Bool
+  mut blank : Bool
+  mut settled : Bool
+  content : StringBuilder
+  start_line : Int32
+  mut last_line : Int32
+  mut level : Int32
+  mut setext : Bool
+  mut fenced : Bool
+  mut fence_char : Int32
+  mut fence_length : Int32
+  mut fence_offset : Int32
+  mut info : String
+  mut attrs : String
+  mut html_type : Int32
+  mut shape : ListShape
+  mut marker_offset : Int32
+  mut padding : Int32
+  mut tight : Bool
+  mut task : @ast.Task
+  mut align : Array[@ast.Align]
+  mut header : Bool
+  mut visited : Bool
+}
+
+// Type aliases
+
+// Traits

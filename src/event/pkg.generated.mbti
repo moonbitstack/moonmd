@@ -1,0 +1,55 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonmd/event"
+
+import {
+  "moonbitstack/moonmd/ast",
+}
+
+// Values
+pub fn events_of(Array[@ast.Block]) -> Array[MdEvent]
+
+pub fn pull_events(StringView, flavor? : @ast.Flavor) -> Iter[MdEvent]
+
+// Errors
+
+// Types and methods
+pub(all) enum MdEvent {
+  Start(Tag)
+  End(Tag)
+  Text(String)
+  Code(String)
+  Math(String, Bool)
+  Html(String)
+  SoftBreak
+  HardBreak
+  Rule
+  TaskMarker(@ast.Task)
+  FootnoteRef(@ast.FootnoteRef)
+}
+
+pub(all) enum Tag {
+  Heading(Int32)
+  Paragraph
+  CodeBlock(String)
+  Quote
+  Alert(@ast.AlertKind, String)
+  Directive(String, String)
+  List(@ast.ListKind, Bool)
+  Item(@ast.Task)
+  Table(Array[@ast.Align])
+  TableHead
+  TableRow
+  TableCell
+  Emphasis
+  Strong
+  Strike
+  Link(String, String)
+  Image(String, String)
+  Footnote(@ast.Footnote)
+  CustomBlock(String, String)
+  CustomInline(String, String)
+}
+
+// Type aliases
+
+// Traits

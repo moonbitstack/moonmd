@@ -1,160 +1,145 @@
 // Generated file, DON'T EDIT IT
 package "moonbitstack/moonmd"
 
+import {
+  "moonbitstack/moonmd/ast",
+  "moonbitstack/moonmd/event",
+  "moonbitstack/moonmd/ext",
+  "moonbitstack/moonmd/render",
+  "moonbitstack/moonmd/rule",
+  "moonbitstack/moonmd/stream",
+}
+
 // Values
-pub let commonmark : Flavor
+pub let commonmark : @ast.Flavor
 
-pub let flavor : Flavor
+pub let default_format : @render.FormatStyle
 
-pub let gfm : Flavor
+pub let default_limits : @ast.Limits
 
-pub fn parse(StringView, flavor? : Flavor) -> Document
+pub let default_sanitize : @render.SanitizePolicy
+
+pub fn events_of(Array[@ast.Block]) -> Array[@event.MdEvent]
+
+pub fn extract_frontmatter(StringView) -> (@ext.Frontmatter?, StringView)
+
+pub let flavor : @ast.Flavor
+
+pub let gfm : @ast.Flavor
+
+pub fn is_mermaid(@ast.Code) -> Bool
+
+pub fn is_safe_uri(StringView, allowed_schemes? : Array[String]) -> Bool
+
+pub fn parse(StringView, flavor? : @ast.Flavor, rules? : @rule.RuleSet) -> Document
+
+pub fn parse_checked(StringView, flavor? : @ast.Flavor, rules? : @rule.RuleSet) -> Document raise @ast.Refused
+
+pub fn pull_events(StringView, flavor? : @ast.Flavor) -> Iter[@event.MdEvent]
+
+pub fn sanitize_html(StringView, policy? : @render.SanitizePolicy) -> String
+
+pub fn slugify(StringView) -> String
 
 pub fn split_frontmatter(StringView) -> (String?, StringView)
 
-pub fn walk(Document, (Node) -> Unit) -> Unit
+pub fn walk(Document, (@ast.Node) -> Unit) -> Unit
 
 // Errors
 
 // Types and methods
-pub(all) enum Align {
-  Default
-  Left
-  Center
-  Right
-}
-
-pub(all) enum Block {
-  Heading(Heading)
-  Paragraph(Array[Inline])
-  Code(Code)
-  Quote(Array[Block])
-  List(ListBlock)
-  Table(Table)
-  Html(String)
-  Break
-  Footnote(Footnote)
-}
-
-pub(all) enum Break {
-  Soft
-  Hard
-}
-
-pub(all) struct Code {
-  info : String
-  text : String
-  fenced : Bool
-}
-
 type Document
-pub fn Document::blocks(Self) -> Array[Block]
-pub fn Document::flavor(Self) -> Flavor
-pub fn Document::html(Self, safe? : Bool, xhtml? : Bool) -> String
-pub fn Document::lines(Self) -> Array[LineSpan]
+pub fn Document::blocks(Self) -> Array[@ast.Block]
+pub fn Document::flavor(Self) -> @ast.Flavor
+pub fn Document::format(Self, style? : @render.FormatStyle) -> String
+pub fn Document::html(Self, safe? : Bool, xhtml? : Bool, heading_ids? : Bool) -> String
+pub fn Document::lines(Self) -> Array[@ast.LineSpan]
+pub fn Document::links(Self) -> Array[@ext.LinkRef]
 pub fn Document::markdown(Self) -> String
-pub fn Document::of_blocks(Array[Block], flavor? : Flavor) -> Self
-pub fn Document::sections(Self) -> Array[Section]
-
-pub(all) struct Flavor {
-  tables : Bool
-  strikethrough : Bool
-  autolinks : Bool
-  task_lists : Bool
-  tag_filter : Bool
-  footnotes : Bool
-  smart : Bool
-  breaks : Bool
-}
-
-pub(all) struct Footnote {
-  label : String
-  blocks : Array[Block]
-  number : Int32
-  backrefs : Int32
-}
-
-pub(all) struct FootnoteRef {
-  label : String
-  number : Int32
-  ref_ix : Int32
-}
-
-pub(all) struct Heading {
-  level : Int32
-  content : Array[Inline]
-}
-
-pub(all) enum Inline {
-  Text(String)
-  Code(String)
-  Emphasis(Array[Inline])
-  Strong(Array[Inline])
-  Link(Link)
-  Image(Link)
-  Html(String)
-  Strike(Array[Inline])
-  Break(Break)
-  FootnoteRef(FootnoteRef)
-}
-
-pub(all) struct Item {
-  blocks : Array[Block]
-  task : Task
-}
-
-pub(all) struct LineSpan {
-  first : Int32
-  last : Int32
-}
-
-pub(all) struct Link {
-  dest : String
-  title : String
-  content : Array[Inline]
-}
-
-pub(all) struct ListBlock {
-  kind : ListKind
-  tight : Bool
-  items : Array[Item]
-}
-
-pub(all) enum ListKind {
-  Bullet(Char)
-  Ordered(Int32, Char)
-}
-
-pub(all) enum Node {
-  Block(Block)
-  Inline(Inline)
-}
-
-pub(all) struct Section {
-  level : Int32
-  title : String
-  blocks : Array[Block]
-  first_line : Int32
-  last_line : Int32
-}
-
-type Stream
-pub fn Stream::feed(Self, StringView) -> Array[Block]
-pub fn Stream::finish(Self) -> Array[Block]
-pub fn Stream::new(flavor? : Flavor, defer_links? : Bool) -> Self
-
-pub(all) struct Table {
-  align : Array[Align]
-  head : Array[Array[Inline]]
-  body : Array[Array[Array[Inline]]]
-}
-
-pub(all) enum Task {
-  Plain
-  Unchecked
-  Checked
-}
+pub fn Document::of_blocks(Array[@ast.Block], flavor? : @ast.Flavor) -> Self
+pub fn Document::plain_text(Self) -> String
+pub fn Document::render_with(Self, &@rule.Renderer) -> String
+pub fn Document::sections(Self) -> Array[@ext.Section]
+pub fn Document::span(Self) -> @ast.Span
+pub fn Document::toc(Self) -> Array[@ext.TocEntry]
 
 // Type aliases
+pub using @ast {type Alert}
+
+pub using @ast {type AlertKind}
+
+pub using @ast {type Align}
+
+pub using @ast {type Block}
+
+pub using @ast {type Break}
+
+pub using @ast {type Code}
+
+pub using @ast {type CustomBlock}
+
+pub using @ast {type CustomInline}
+
+pub using @ast {type Directive}
+
+pub using @ast {type Flavor}
+
+pub using @ast {type Footnote}
+
+pub using @ast {type FootnoteRef}
+
+pub using @render {type FormatStyle}
+
+pub using @ext {type FrontKind}
+
+pub using @ext {type Frontmatter}
+
+pub using @ast {type Heading}
+
+pub using @ast {type Inline}
+
+pub using @ast {type Item}
+
+pub using @ast {type Limits}
+
+pub using @ast {type LineSpan}
+
+pub using @ast {type Link}
+
+pub using @ext {type LinkRef}
+
+pub using @ast {type ListBlock}
+
+pub using @ast {type ListKind}
+
+pub using @event {type MdEvent}
+
+pub using @ast {type Node}
+
+pub using @ast {type Refused}
+
+pub using @rule {type RuleSet}
+
+pub using @render {type SanitizePolicy}
+
+pub using @ext {type Section}
+
+pub using @ast {type Span}
+
+pub using @stream {type Stream}
+
+pub using @ast {type Table}
+
+pub using @event {type Tag}
+
+pub using @ast {type Task}
+
+pub using @ext {type TocEntry}
+
+pub using @rule {trait BlockRule}
+
+pub using @rule {trait InlineRule}
+
+pub using @rule {trait Renderer}
 
 // Traits

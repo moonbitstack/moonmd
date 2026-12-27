@@ -77,6 +77,10 @@ test "a flavor can be taken apart field by field" {
     footnotes: false,
     smart: false,
     breaks: false,
+    alerts: false,
+    math: false,
+    directives: false,
+    limits: @moonmd.default_limits,
   }
   assert_eq(
     @moonmd.parse("~~gone~~"[:], flavor=only_tables).html(safe=false),

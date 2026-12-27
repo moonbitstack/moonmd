@@ -1,0 +1,137 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonmd/text"
+
+// Values
+pub fn char_at(StringView, Int32) -> Char
+
+pub fn char_before(StringView, Int32) -> Char
+
+pub fn clean_title(StringView) -> String
+
+pub fn clean_url(StringView) -> String
+
+pub fn contains_word(StringView, Int32, StringView, Int32) -> Bool
+
+pub fn cu(StringView, Int32) -> Int32
+
+pub fn dash_counts(Int32) -> (Int32, Int32)
+
+pub fn entity_at(StringView, Int32) -> (String, Int32)
+
+pub fn entity_by_name(StringView) -> String?
+
+pub let entity_names : Array[String]
+
+pub let entity_values : Array[String]
+
+pub fn flanking_of(StringView, Int32) -> (Bool, Bool)
+
+pub let fold_from : Array[Int32]
+
+pub fn fold_lookup(Int32) -> String?
+
+pub let fold_to : Array[String]
+
+pub fn html_unescape(StringView) -> String
+
+pub fn is_alnum(Int32) -> Bool
+
+pub fn is_alpha(Int32) -> Bool
+
+pub fn is_ascii_punct(Int32) -> Bool
+
+pub fn is_ascii_space(Int32) -> Bool
+
+pub fn is_blank(StringView) -> Bool
+
+pub fn is_blank_char(Int32) -> Bool
+
+pub fn is_dangerous_url(StringView) -> Bool
+
+pub fn is_digit(Int32) -> Bool
+
+pub fn is_href_safe(Int32) -> Bool
+
+pub fn is_line_end(Int32) -> Bool
+
+pub fn is_space_or_tab(Int32) -> Bool
+
+pub fn is_unicode_punct(Char) -> Bool
+
+pub fn is_unicode_punctuation_only(Char) -> Bool
+
+pub fn is_unicode_space(Char) -> Bool
+
+pub fn normalize_code(StringView) -> String
+
+pub fn normalize_input(StringView) -> String
+
+pub fn normalize_label(StringView) -> String
+
+pub let punctuation_only_ranges : Array[Int32]
+
+pub let punctuation_ranges : Array[Int32]
+
+pub fn scan_attribute_name(StringView, Int32) -> Int32
+
+pub fn scan_attribute_value(StringView, Int32) -> Int32
+
+pub fn scan_autolink_email(StringView, Int32) -> Int32
+
+pub fn scan_autolink_uri(StringView, Int32) -> Int32
+
+pub fn scan_html_block_end(StringView, Int32, Int32) -> Bool
+
+pub fn scan_html_block_start(StringView, Int32) -> Int32
+
+pub fn scan_html_block_start_7(StringView, Int32) -> Bool
+
+pub fn scan_html_cdata(StringView, Int32) -> Int32
+
+pub fn scan_html_comment(StringView, Int32) -> Int32
+
+pub fn scan_html_declaration(StringView, Int32) -> Int32
+
+pub fn scan_html_pi(StringView, Int32) -> Int32
+
+pub fn scan_html_tag(StringView, Int32) -> Int32
+
+pub fn scan_link_title(StringView, Int32) -> Int32
+
+pub fn scan_spacechars(StringView, Int32) -> Int32
+
+pub fn scan_table_cell(StringView, Int32) -> Int32
+
+pub fn scan_table_cell_end(StringView, Int32) -> Int32
+
+pub fn scan_table_row_end(StringView, Int32) -> Int32
+
+pub fn scan_table_start(StringView, Int32) -> Int32
+
+pub fn scan_tag_name(StringView, Int32) -> Int32
+
+pub fn smarten_run(StringView, Int32, Int32) -> String
+
+pub fn split_lines(String) -> Array[String]
+
+pub fn starts_with_word(StringView, Int32, StringView, Int32) -> Bool
+
+pub fn trim_view(StringView) -> StringView
+
+pub fn unescape_backslashes(StringView) -> String
+
+pub let whitespace_code_points : Array[Int32]
+
+pub fn write_href_escaped(StringBuilder, StringView) -> Unit
+
+pub fn write_html_escaped(StringBuilder, StringView) -> Unit
+
+pub fn write_percent_encoded(StringBuilder, Int32) -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

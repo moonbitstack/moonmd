@@ -56,8 +56,8 @@ fn quote(text : String) -> String {
 /// One line of context for a node: what it carries besides its children.
 fn detail_of_block(block : @md.Block) -> String {
   match block {
-    @md.Heading(heading) => "level \{heading.level}"
-    @md.Code(code) => {
+    Heading(heading) => "level \{heading.level}"
+    Code(code) => {
       let kind = if code.fenced { "fenced" } else { "indented" }
       let language = if code.info.is_empty() {
         kind
@@ -68,19 +68,19 @@ fn detail_of_block(block : @md.Block) -> String {
       let unit = if lines == 1 { "line" } else { "lines" }
       "\{language} · \{lines} \{unit}"
     }
-    @md.List(list) => {
+    List(list) => {
       let marker = match list.kind {
-        @md.Bullet(mark) => "bullet \{mark}"
-        @md.Ordered(start, delimiter) => "ordered \{start}\{delimiter}"
+        Bullet(mark) => "bullet \{mark}"
+        Ordered(start, delimiter) => "ordered \{start}\{delimiter}"
       }
       let tight = if list.tight { "tight" } else { "loose" }
       let count = list.items.length()
       let unit = if count == 1 { "item" } else { "items" }
       "\{marker} · \{count} \{unit} · \{tight}"
     }
-    @md.Table(table) =>
+    Table(table) =>
       "\{table.head.length()} columns · \{table.body.length()} rows"
-    @md.Html(_) => "raw"
+    Html(_) => "raw"
     _ => ""
   }
 }
@@ -103,15 +103,15 @@ fn line_count(text : String) -> Int32 {
 ///|
 fn detail_of_inline(inline : @md.Inline) -> String {
   match inline {
-    @md.Text(text) => quote(text)
-    @md.Code(code) => quote(code)
-    @md.Link(link) => link.dest
-    @md.Image(link) => link.dest
-    @md.Html(raw) => quote(raw)
-    @md.Break(hard) =>
+    Text(text) => quote(text)
+    Code(code) => quote(code)
+    Link(link) => link.dest
+    Image(link) => link.dest
+    Html(raw) => quote(raw)
+    Break(hard) =>
       match hard {
-        @md.Hard => "hard"
-        @md.Soft => "soft"
+        Hard => "hard"
+        Soft => "soft"
       }
     _ => ""
   }
@@ -146,11 +146,11 @@ fn node(
 ///|
 fn inline_json(inline : @md.Inline) -> Json {
   match inline {
-    @md.Emphasis(children) => node("Emphasis", "", children.map(inline_json))
-    @md.Strong(children) => node("Strong", "", children.map(inline_json))
-    @md.Strike(children) => node("Strike", "", children.map(inline_json))
-    @md.Link(link) => node("Link", link.dest, link.content.map(inline_json))
-    @md.Image(link) => node("Image", link.dest, link.content.map(inline_json))
+    Emphasis(children) => node("Emphasis", "", children.map(inline_json))
+    Strong(children) => node("Strong", "", children.map(inline_json))
+    Strike(children) => node("Strike", "", children.map(inline_json))
+    Link(link) => node("Link", link.dest, link.content.map(inline_json))
+    Image(link) => node("Image", link.dest, link.content.map(inline_json))
     _ => node(inline_type(inline), detail_of_inline(inline), [])
   }
 }
@@ -158,45 +158,69 @@ fn inline_json(inline : @md.Inline) -> Json {
 ///|
 fn inline_type(inline : @md.Inline) -> String {
   match inline {
-    @md.Text(_) => "Text"
-    @md.Code(_) => "Code"
-    @md.Emphasis(_) => "Emphasis"
-    @md.Strong(_) => "Strong"
-    @md.Strike(_) => "Strike"
-    @md.Link(_) => "Link"
-    @md.Image(_) => "Image"
-    @md.Html(_) => "Html"
-    @md.Break(_) => "Break"
-    @md.FootnoteRef(_) => "FootnoteRef"
+    Text(_) => "Text"
+    Code(_) => "Code"
+    Emphasis(_) => "Emphasis"
+    Strong(_) => "Strong"
+    Strike(_) => "Strike"
+    Link(_) => "Link"
+    Image(_) => "Image"
+    Html(_) => "Html"
+    Break(_) => "Break"
+    FootnoteRef(_) => "FootnoteRef"
+    Math(_) => "Math"
+    Custom(_) => "Custom"
   }
 }
 
 ///|
 fn block_json(block : @md.Block, lines? : Array[Json]) -> Json {
   match block {
-    @md.Heading(heading) =>
+    Heading(heading) =>
       node(
         "Heading",
         detail_of_block(block),
         heading.content.map(inline_json),
         lines?,
       )
-    @md.Paragraph(inlines) =>
+    Paragraph(inlines) =>
       node("Paragraph", "", inlines.map(inline_json), lines?)
-    @md.Quote(blocks) =>
+    Alert(alert) =>
+      node(
+        "Alert",
+        alert.kind.name(),
+        alert.blocks.map(fn(child) { block_json(child) }),
+        lines?,
+      )
+    Math(tex) => node("Math", tex, [], lines?)
+    Directive(dir) =>
+      node(
+        "Directive",
+        dir.name,
+        dir.blocks.map(fn(child) { block_json(child) }),
+        lines?,
+      )
+    Custom(custom) =>
+      node(
+        "Custom",
+        custom.kind,
+        custom.blocks.map(fn(child) { block_json(child) }),
+        lines?,
+      )
+    Quote(blocks) =>
       node("Quote", "", blocks.map(fn(child) { block_json(child) }), lines?)
-    @md.List(list) => {
+    List(list) => {
       let items = list.items.map(fn(item) {
         let task = match item.task {
-          @md.Checked => "checked"
-          @md.Unchecked => "unchecked"
-          @md.Plain => ""
+          Checked => "checked"
+          Unchecked => "unchecked"
+          Plain => ""
         }
         node("Item", task, item.blocks.map(fn(child) { block_json(child) }))
       })
       node("List", detail_of_block(block), items)
     }
-    @md.Table(table) => {
+    Table(table) => {
       let cells = fn(cell : Array[@md.Inline]) {
         node("Cell", "", cell.map(inline_json))
       }
@@ -208,16 +232,16 @@ fn block_json(block : @md.Block, lines? : Array[Json]) -> Json {
       }
       node("Table", detail_of_block(block), grid)
     }
-    @md.Footnote(footnote) =>
+    Footnote(footnote) =>
       node(
         "Footnote",
         "\{footnote.label}",
         footnote.blocks.map(fn(child) { block_json(child) }),
         lines?,
       )
-    @md.Code(_) => node("Code", detail_of_block(block), [], lines?)
-    @md.Html(_) => node("Html", detail_of_block(block), [], lines?)
-    @md.Break => node("Break", "", [], lines?)
+    Code(_) => node("Code", detail_of_block(block), [], lines?)
+    Html(_) => node("Html", detail_of_block(block), [], lines?)
+    Break => node("Break", "", [], lines?)
   }
 }
 

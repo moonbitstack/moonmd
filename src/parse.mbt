@@ -1,5 +1,5 @@
-// The entry point: normalise the input, cut it into lines, run the block phase
-// and build the document.
+// The entry points: `parse` (non-raising, depth-limited) and `parse_checked`
+// (raises `Refused` when `Limits.max_bytes` or `Limits.max_depth` is exceeded).
 
 ///|
 /// Parse a Markdown document.
@@ -10,68 +10,65 @@
 ///   assert_eq(document.html(safe=false), "<h1>Title</h1>\n")
 /// }
 /// ```
-pub fn parse(text : StringView, flavor~ : Flavor = flavor) -> Document {
-  let normalized = normalize_input(text)
-  let parser = BlockParser::new(flavor, (Map([]) : Map[String, Reference]))
-  for line in split_lines(normalized) {
-    parser.process_line(line)
-  }
-  parser.close_all()
-  let lines = top_level_lines(parser.tree)
-  let blocks = build_blocks(parser.tree, parser.refs, flavor, parser.root, -1)
-  Document::from_source(blocks, flavor, lines)
+pub fn parse(
+  text : StringView,
+  flavor~ : Flavor = flavor,
+  rules? : RuleSet,
+) -> Document {
+  let normalized = @text.normalize_input(text)
+  let lines = @text.split_lines(normalized)
+  let refs : Map[String, @inline.Reference] = Map([])
+  let (blocks, spans) = @block.parse_lines(lines, flavor, refs, rules?)
+  Document::from_source(blocks, flavor, spans, normalized.length())
 }
 
 ///|
-/// Undo the line endings the platform may have left in, drop a byte order mark,
-/// and replace the NUL characters that would otherwise cut a string short.
-fn normalize_input(text : StringView) -> String {
-  let buf = StringBuilder()
-  let mut started = false
-  let mut skip_newline = false
-  for c in text {
-    if skip_newline {
-      skip_newline = false
-      if c == '\n' {
-        continue
-      }
-    }
-    if !started {
-      started = true
-      if c == '\u{FEFF}' {
-        continue
-      }
-    }
-    if c == '\r' {
-      buf.write_char('\n')
-      skip_newline = true
-    } else if c == '\u{0}' {
-      buf.write_char('\u{FFFD}')
-    } else {
-      buf.write_char(c)
+/// Parse a Markdown document enforcing `flavor.limits` strictly, raising
+/// `Refused` if the input exceeds `max_bytes` or container nesting exceeds
+/// `max_depth`.
+pub fn parse_checked(
+  text : StringView,
+  flavor~ : Flavor = flavor,
+  rules? : RuleSet,
+) -> Document raise Refused {
+  if flavor.limits.max_bytes > 0 && text.length() > flavor.limits.max_bytes {
+    raise TooLarge(size=text.length(), limit=flavor.limits.max_bytes)
+  }
+  let normalized = @text.normalize_input(text)
+  let lines = @text.split_lines(normalized)
+  if flavor.limits.max_depth > 0 {
+    let max_seen = measure_quote_depth(lines)
+    if max_seen > flavor.limits.max_depth {
+      raise TooDeep(depth=max_seen, limit=flavor.limits.max_depth)
     }
   }
-  buf.to_string()
+  let refs : Map[String, @inline.Reference] = Map([])
+  let (blocks, spans) = @block.parse_lines(lines, flavor, refs, rules?)
+  Document::from_source(blocks, flavor, spans, normalized.length())
 }
 
 ///|
-/// Cut the text into lines, each ending with a newline: the block phase relies
-/// on every line it sees being terminated, which is what the last line of a
-/// document without a trailing newline needs too.
-fn split_lines(text : String) -> Array[String] {
-  let out : Array[String] = []
-  let n = text.length()
-  let mut start = 0
-  let mut i = 0
-  while i < n {
-    if cu(text[:], i) == 0x0A {
-      out.push(text.clamped_view(start~, end=i + 1).to_owned())
-      start = i + 1
+/// Fast upper-bound scan for nested blockquote depth (`> > >`).
+fn measure_quote_depth(lines : Array[String]) -> Int32 {
+  let mut max_d = 0
+  for line in lines {
+    let mut i = 0
+    let mut d = 0
+    let n = line.length()
+    while i < n {
+      let c = @text.cu(line[:], i)
+      if c == 0x20 || c == 0x09 {
+        i = i + 1
+      } else if c == 0x3E {
+        d = d + 1
+        i = i + 1
+      } else {
+        break
+      }
     }
-    i = i + 1
+    if d > max_d {
+      max_d = d
+    }
   }
-  if start < n {
-    out.push(text.clamped_view(start~, end=n).to_owned() + "\n")
-  }
-  out
+  max_d
 }

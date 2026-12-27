@@ -1,0 +1,7 @@
+// Document extensions: frontmatter, sections, GitHub Alerts, math, directives,
+// heading slugs, TOC, and link graph extraction.
+
+import {
+  "moonbitstack/moonmd/ast",
+  "moonbitstack/moonmd/text",
+}

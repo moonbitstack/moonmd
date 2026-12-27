@@ -4,9 +4,15 @@ package "moonbitstack/moonmd/laws"
 // Values
 pub fn clamp_heading_level(Int32) -> Int32
 
+pub fn delim_triple_allowed(Int32, Int32, Bool) -> Bool
+
 pub fn fence_close_valid(Int32, Int32) -> Bool
 
 pub fn remaining_nesting_depth(Int32, Int32) -> Int32
+
+pub fn span_contains_child(Int32, Int32, Int32, Int32) -> Bool
+
+pub fn stream_committed_monotonic(Int32, Int32) -> Int32
 
 // Errors
 

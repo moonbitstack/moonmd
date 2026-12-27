@@ -1,0 +1,9 @@
+// Inline phase: delimiter stack emphasis, links, images, autolinks, math,
+// strikethrough, footnote references, and custom inline rules.
+
+import {
+  "moonbitstack/moonmd/ast",
+  "moonbitstack/moonmd/ext",
+  "moonbitstack/moonmd/rule",
+  "moonbitstack/moonmd/text",
+}

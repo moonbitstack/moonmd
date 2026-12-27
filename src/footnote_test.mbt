@@ -37,10 +37,10 @@ test "a reference becomes a numbered marker and a definition its body" {
 test "the reference keeps its label, number and order" {
   let document = @moonmd.parse("a[^x]\n\n[^x]: b\n"[:])
   match document.blocks()[0] {
-    @moonmd.Paragraph(inlines) => {
+    Paragraph(inlines) => {
       assert_eq(inlines.length(), 2)
       match inlines[1] {
-        @moonmd.FootnoteRef(reference) => {
+        FootnoteRef(reference) => {
           assert_eq(reference.label, "x")
           assert_eq(reference.number, 1)
           assert_eq(reference.ref_ix, 1)
@@ -56,7 +56,7 @@ test "the reference keeps its label, number and order" {
 test "the definition carries its label, number and backref count" {
   let document = @moonmd.parse("a[^x]\n\n[^x]: b\n"[:])
   match document.blocks()[1] {
-    @moonmd.Footnote(footnote) => {
+    Footnote(footnote) => {
       assert_eq(footnote.label, "x")
       assert_eq(footnote.number, 1)
       assert_eq(footnote.backrefs, 1)

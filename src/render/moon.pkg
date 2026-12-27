@@ -1,0 +1,9 @@
+// Renderers: HTML5, policy-based HTML sanitizer, Markdown writer, Prettier
+// table-aligning formatter, and plain-text extractor.
+
+import {
+  "moonbitstack/moonknob" @knob,
+  "moonbitstack/moonmd/ast",
+  "moonbitstack/moonmd/ext",
+  "moonbitstack/moonmd/text",
+}

@@ -1,0 +1,82 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonmd/ext"
+
+import {
+  "moonbitstack/moonmd/ast",
+}
+
+// Values
+pub fn extract_frontmatter(StringView) -> (Frontmatter?, StringView)
+
+pub fn heading_plain_text(@ast.Heading) -> String
+
+pub fn is_directive_close(StringView, Int32) -> Bool
+
+pub fn is_math_fence(StringView) -> Bool
+
+pub fn is_math_fence_line(StringView) -> Bool
+
+pub fn is_mermaid(@ast.Code) -> Bool
+
+pub fn links_of(Array[@ast.Block]) -> Array[LinkRef]
+
+pub fn parse_alert_marker(StringView) -> (@ast.AlertKind, String, Int32)?
+
+pub fn parse_directive_open(StringView) -> (Int32, String, String)?
+
+pub fn plain_inlines(Array[@ast.Inline], StringBuilder) -> Unit
+
+pub fn promote_alerts(Array[@ast.Block], @ast.Flavor) -> Array[@ast.Block]
+
+pub fn sections_of(Array[@ast.Block], Array[@ast.LineSpan]) -> Array[Section]
+
+pub fn slugify(StringView) -> String
+
+pub fn split_frontmatter(StringView) -> (String?, StringView)
+
+pub fn toc_of(Array[@ast.Block], Array[@ast.LineSpan]) -> Array[TocEntry]
+
+pub fn try_math_inline(StringView, Int32) -> (String, Int32)?
+
+pub fn unique_slug(StringView, Map[String, Int32]) -> String
+
+// Errors
+
+// Types and methods
+pub(all) enum FrontKind {
+  Yaml
+  Toml
+  Json
+}
+
+pub(all) struct Frontmatter {
+  kind : FrontKind
+  raw : String
+  span : @ast.LineSpan
+}
+
+pub(all) struct LinkRef {
+  dest : String
+  title : String
+  text : String
+  is_image : Bool
+}
+
+pub(all) struct Section {
+  level : Int32
+  title : String
+  blocks : Array[@ast.Block]
+  first_line : Int32
+  last_line : Int32
+}
+
+pub(all) struct TocEntry {
+  level : Int32
+  title : String
+  slug : String
+  line : Int32
+}
+
+// Type aliases
+
+// Traits

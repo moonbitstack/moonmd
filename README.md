@@ -67,8 +67,8 @@ test {
   let counts = [0, 0]
   @moonmd.walk(document, fn(node) {
     match node {
-      @moonmd.Block(@moonmd.Heading(_)) => counts[0] = counts[0] + 1
-      @moonmd.Inline(@moonmd.Link(_)) => counts[1] = counts[1] + 1
+      Block(Heading(_)) => counts[0] = counts[0] + 1
+      Inline(Link(_)) => counts[1] = counts[1] + 1
       _ => ()
     }
   })

@@ -1,0 +1,10 @@
+// Block phase: CommonMark 0.31.2 + GFM block state machine, tables, footnotes,
+// block math, directives, and depth-limited nesting.
+
+import {
+  "moonbitstack/moonmd/ast",
+  "moonbitstack/moonmd/ext",
+  "moonbitstack/moonmd/inline",
+  "moonbitstack/moonmd/rule",
+  "moonbitstack/moonmd/text",
+}

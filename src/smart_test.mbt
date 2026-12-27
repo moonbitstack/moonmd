@@ -12,6 +12,10 @@ let typed : @moonmd.Flavor = {
   footnotes: true,
   smart: true,
   breaks: false,
+  alerts: false,
+  math: false,
+  directives: false,
+  limits: @moonmd.default_limits,
 }
 
 ///|

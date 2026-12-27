@@ -1,0 +1,6 @@
+// Open plugin extension traits for custom block rules, inline rules, and
+// rendering backends.
+
+import {
+  "moonbitstack/moonmd/ast",
+}

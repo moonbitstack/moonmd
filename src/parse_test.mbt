@@ -52,7 +52,7 @@ test "headings of every level" {
     let document = @moonmd.parse("\{marks} heading\n"[:])
     assert_eq(document.blocks().length(), 1)
     match document.blocks()[0] {
-      @moonmd.Heading(heading) => assert_eq(heading.level, level)
+      Heading(heading) => assert_eq(heading.level, level)
       _ => fail("not a heading")
     }
   }

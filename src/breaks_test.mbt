@@ -11,6 +11,10 @@ let boxy : @moonmd.Flavor = {
   footnotes: true,
   smart: false,
   breaks: true,
+  alerts: false,
+  math: false,
+  directives: false,
+  limits: @moonmd.default_limits,
 }
 
 ///|
@@ -32,12 +36,12 @@ test "the tree says the break is hard" {
   let breaks : Array[@moonmd.Break] = []
   @moonmd.walk(document, fn(node) {
     match node {
-      @moonmd.Inline(@moonmd.Break(kind)) => breaks.push(kind)
+      Inline(Break(kind)) => breaks.push(kind)
       _ => ()
     }
   })
   assert_eq(breaks.length(), 1)
-  assert_eq(breaks[0] is @moonmd.Hard, true)
+  assert_eq(breaks[0] is Hard, true)
 }
 
 ///|

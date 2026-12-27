@@ -1,0 +1,28 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonmd/inline"
+
+import {
+  "moonbitstack/moonmd/ast",
+  "moonbitstack/moonmd/rule",
+}
+
+// Values
+pub fn parse_inlines(String, Map[String, Reference], @ast.Flavor, rules? : @rule.RuleSet) -> Array[@ast.Inline]
+
+pub fn parse_reference(StringView, Int32, Map[String, Reference]) -> Int32?
+
+pub fn scan_link_label(StringView, Int32) -> (String, Int32)
+
+pub fn scan_link_url(StringView, Int32) -> (String, Int32)
+
+// Errors
+
+// Types and methods
+pub(all) struct Reference {
+  url : String
+  title : String
+}
+
+// Type aliases
+
+// Traits

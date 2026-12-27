@@ -1,0 +1,52 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonmd/render"
+
+import {
+  "moonbitstack/moonknob",
+  "moonbitstack/moonmd/ast",
+}
+
+// Values
+pub let default_format : FormatStyle
+
+pub let default_sanitize : SanitizePolicy
+
+pub fn format_markdown(Array[@ast.Block], style? : FormatStyle) -> String
+
+pub fn is_safe_uri(StringView, allowed_schemes? : Array[String]) -> Bool
+
+pub fn render_html(Array[@ast.Block], @ast.Flavor, safe? : Bool, xhtml? : Bool, heading_ids? : Bool) -> String
+
+pub fn render_markdown(Array[@ast.Block]) -> String
+
+pub fn render_plain_text(Array[@ast.Block]) -> String
+
+pub fn sanitize_html(StringView, policy? : SanitizePolicy) -> String
+
+// Errors
+
+// Types and methods
+#derive(Eq)
+pub(all) struct FormatStyle {
+  align_tables : Bool
+  renumber_lists : Bool
+  fence_char : Char
+  wrap_width : Int32
+}
+#callsite(autofill(loc))
+pub fn FormatStyle::resolve(preset? : Self, config? : Self, align_tables? : Bool, renumber_lists? : Bool, fence_char? : Char, wrap_width? : Int32, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
+
+#derive(Eq)
+pub(all) struct SanitizePolicy {
+  allowed_tags : Array[String]
+  allowed_attrs : Array[String]
+  allowed_schemes : Array[String]
+  id_prefix : String
+  external_rel : String
+}
+#callsite(autofill(loc))
+pub fn SanitizePolicy::resolve(preset? : Self, config? : Self, id_prefix? : String, external_rel? : String, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
+
+// Type aliases
+
+// Traits

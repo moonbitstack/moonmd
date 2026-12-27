@@ -1,0 +1,29 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonmd/stream"
+
+import {
+  "moonbitstack/moonmd/ast",
+  "moonbitstack/moonmd/inline",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Stream {
+  mut pending : String
+  flavor : @ast.Flavor
+  refs : Map[String, @inline.Reference]
+  defer_links : Bool
+  mut finished : Bool
+  mut pending_cr : Bool
+}
+pub fn Stream::feed(Self, StringView) -> Array[@ast.Block]
+pub fn Stream::finish(Self) -> Array[@ast.Block]
+pub fn Stream::new(flavor? : @ast.Flavor, defer_links? : Bool) -> Self
+pub fn Stream::preview(Self) -> @ast.Block?
+
+// Type aliases
+
+// Traits

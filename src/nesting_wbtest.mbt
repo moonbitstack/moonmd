@@ -26,7 +26,7 @@ test "deeply nested quotes stop at the limit instead of the stack" {
   }
   source.write_string("bottom\n")
   let html = parse(source.to_string()[:]).html(safe=false)
-  assert_eq(count_of(html, "<blockquote>"), MAX_NESTING)
+  assert_eq(count_of(html, "<blockquote>"), default_limits.max_depth)
   assert_true(html.contains("bottom"))
 }
 
@@ -40,7 +40,7 @@ test "deeply nested lists stop at the limit instead of the stack" {
     source.write_string("- one\n")
   }
   let html = parse(source.to_string()[:]).html(safe=false)
-  assert_true(count_of(html, "<ul>") <= MAX_NESTING)
+  assert_true(count_of(html, "<ul>") <= default_limits.max_depth)
   assert_true(html.contains("one"))
 }
 
@@ -56,7 +56,7 @@ test "deeply nested emphasis stops at the limit and keeps its text" {
   }
   source.write_string("\n")
   let html = parse(source.to_string()[:]).html(safe=false)
-  assert_true(count_of(html, "<em>") <= MAX_NESTING)
+  assert_true(count_of(html, "<em>") <= default_limits.max_depth)
   assert_true(html.contains("word"))
 }
 
@@ -72,7 +72,7 @@ test "deeply nested images stop at the limit and keep their text" {
   }
   source.write_string("\n")
   let html = parse(source.to_string()[:]).html(safe=false)
-  assert_true(count_of(html, "<img") <= MAX_NESTING)
+  assert_true(count_of(html, "<img") <= default_limits.max_depth)
   assert_true(html.contains("alt"))
 }
 

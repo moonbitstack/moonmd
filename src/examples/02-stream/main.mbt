@@ -25,14 +25,18 @@ fn main {
 ///|
 fn describe(block : @moonmd.Block) -> String {
   match block {
-    @moonmd.Heading(_) => "a heading"
-    @moonmd.Paragraph(_) => "a paragraph"
-    @moonmd.Code(_) => "a code block"
-    @moonmd.List(_) => "a list"
-    @moonmd.Quote(_) => "a quote"
-    @moonmd.Table(_) => "a table"
-    @moonmd.Html(_) => "raw HTML"
-    @moonmd.Break => "a thematic break"
-    @moonmd.Footnote(_) => "a footnote"
+    Heading(_) => "a heading"
+    Paragraph(_) => "a paragraph"
+    Code(_) => "a code block"
+    List(_) => "a list"
+    Quote(_) => "a quote"
+    Table(_) => "a table"
+    Html(_) => "raw HTML"
+    Break => "a thematic break"
+    Footnote(_) => "a footnote"
+    Alert(_) => "an alert"
+    Math(_) => "a math block"
+    Directive(_) => "a directive"
+    Custom(_) => "a custom block"
   }
 }
