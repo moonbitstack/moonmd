@@ -1,6 +1,6 @@
 name = "moonbitstack/moonmd"
 
-version = "0.4.0"
+version = "0.4.1"
 
 readme = "README.md"
 
@@ -47,5 +47,5 @@ description = "Markdown for MoonBit: CommonMark and GFM to a syntax tree, HTML o
 source = "src"
 
 import {
-  "moonbitstack/moonknob@0.5.0",
+  "moonbitstack/moonknob@0.5.1",
 }
